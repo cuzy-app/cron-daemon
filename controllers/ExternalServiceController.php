@@ -10,9 +10,11 @@
 namespace humhub\modules\cronDaemon\controllers;
 
 use humhub\commands\CronController;
+use humhub\modules\cronDaemon\Module;
 use Yii;
 use yii\queue\db\Queue;
 use yii\rest\Controller;
+use yii\web\ForbiddenHttpException;
 
 class ExternalServiceController extends Controller
 {
@@ -30,6 +32,22 @@ class ExternalServiceController extends Controller
         }
 
         parent::init();
+    }
+
+    /**
+     * @inheritdoc
+     * @throws ForbiddenHttpException
+     */
+    public function beforeAction($action)
+    {
+        /** @var Module $module */
+        $module = Yii::$app->getModule('cron-daemon');
+        $token = Yii::$app->request->get('token');
+        if (!is_string($token) || !hash_equals($module->getExternalToken(), $token)) {
+            throw new ForbiddenHttpException();
+        }
+
+        return parent::beforeAction($action);
     }
 
     /**

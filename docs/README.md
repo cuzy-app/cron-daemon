@@ -8,6 +8,8 @@ Workaround for queued cron jobs on servers that can't be set to run every minute
 
 Once the module is installed, go to `Administration -> Modules -> Cron Daemon -> Configure`.
 
+The page shows the two URLs to call every minute from the external cron service. They contain a secret `token` parameter (stored in the module settings): requests without a valid token are rejected with a 403 error. Keep the URLs private; if they leak, generate a new token from the same page and update the URLs in the external cron service.
+
 ## Limitations
 
 Running cron jobs from a URL may cause timeout issues if the execution time is higher than the allowed time for PHP scripts.

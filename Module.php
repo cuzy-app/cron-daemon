@@ -30,6 +30,40 @@ class Module extends \humhub\components\Module
     }
 
     /**
+     * Secret token required by the external service URLs.
+     * Generated on first read, so existing installs get one.
+     */
+    public function getExternalToken(): string
+    {
+        $token = $this->settings->get('externalToken');
+        if (!is_string($token) || strlen($token) < 32) {
+            // Two first reads at the same time (e.g. a cron call and the configuration page) must not create two tokens:
+            // it is generated under a lock, after reading it again
+            $mutex = Yii::$app->mutex;
+            $lockName = 'cron_daemon_external_token';
+            $locked = $mutex->acquire($lockName, 10);
+            try {
+                $token = $this->settings->getUncached('externalToken');
+                if (!is_string($token) || strlen($token) < 32) {
+                    $token = $this->regenerateExternalToken();
+                }
+            } finally {
+                if ($locked) {
+                    $mutex->release($lockName);
+                }
+            }
+        }
+        return $token;
+    }
+
+    public function regenerateExternalToken(): string
+    {
+        $token = Yii::$app->security->generateRandomString(32);
+        $this->settings->set('externalToken', $token);
+        return $token;
+    }
+
+    /**
      * @inheritdoc
      */
     public function getConfigUrl()

@@ -1,8 +1,9 @@
 Changelog
 =========
 
-1.2.1 (Unreleased)
+1.3.0 (Unreleased)
 ------------------
+- Fix: The URLs called by the external cron service now require a secret token (`token` parameter, generated automatically and displayed in the module configuration page), otherwise anyone could trigger the cron and queue runs. **Update the URLs in your external cron service with the new ones shown in `Administration -> Modules -> Cron Daemon -> Configure`: the old URLs now return a 403 error**
 - Fix: Reviewed French, German, Spanish, Portuguese, Brazilian Portuguese, Italian and Dutch translations (wrong meanings, HumHub terminology, consistent wording and form of address); Traditional Chinese is now actually in Traditional Chinese and Norwegian Nynorsk in Nynorsk (they were copies of Simplified Chinese and Bokmål)
 
 1.2.0 (July 16, 2026)

@@ -18,6 +18,7 @@ use yii\helpers\Url;
 
 /** @var Module $module */
 $module = Yii::$app->getModule('cron-daemon');
+$token = $module->getExternalToken();
 ?>
 
 <div class="panel panel-default">
@@ -50,7 +51,7 @@ $module = Yii::$app->getModule('cron-daemon');
         <label class="form-label" for="queueRun">queue/run:</label>
         <?= Html::textInput(
             'queueRun',
-            Url::to(['/cron-daemon/external-service/run-queue'], true),
+            Url::to(['/cron-daemon/external-service/run-queue', 'token' => $token], true),
             [
                 'class' => 'form-control',
                 'label' => 'queueRun',
@@ -60,12 +61,22 @@ $module = Yii::$app->getModule('cron-daemon');
         <label class="form-label" for="cronRun">cron/run:</label>
         <?= Html::textInput(
             'cronRun',
-            Url::to(['/cron-daemon/external-service/run-cron'], true),
+            Url::to(['/cron-daemon/external-service/run-cron', 'token' => $token], true),
             [
                 'class' => 'form-control',
                 'label' => 'cronRun',
             ]
         ) ?>
+        <p class="form-text text-body-secondary">
+            <?= Yii::t('CronDaemonModule.config', 'These URLs contain a secret token: keep them private. If they have leaked, generate a new token (the URLs of the external cron service must then be updated).') ?>
+        </p>
+        <p><?= Button::danger(Yii::t('CronDaemonModule.config', 'Generate a new token'))
+                ->link(['/cron-daemon/config/regenerate-token'])
+                ->confirm(
+                    Yii::t('CronDaemonModule.config', 'Generate a new token'),
+                    Yii::t('CronDaemonModule.config', 'The current URLs will stop working: you will have to update them in the external cron service.'),
+                )
+                ->options(['data-method' => 'POST']) ?></p>
         <br>
 
         <h4><?= Yii::t('CronDaemonModule.config', '2) Check the cron jobs execution') ?></h4>
