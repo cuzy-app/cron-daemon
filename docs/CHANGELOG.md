@@ -1,6 +1,14 @@
 Changelog
 =========
 
+2.0.0 (Unreleased)
+------------------
+- Chg: Requires HumHub 1.20
+- Enh: The configuration page uses the content card of HumHub 1.20
+- Enh: Tabler icon of HumHub 1.20
+- Enh: Generating a new token asks for the password confirmation (HumHub 1.20 sudo mode)
+- Enh: The URL fields of the configuration page are read-only and linked to their labels, and its section titles are headings of the card
+
 1.3.0 (December 1, 2026)
 ------------------------
 - Fix: The URLs called by the external cron service now require a secret token (`token` parameter, generated automatically and displayed in the module configuration page), otherwise anyone could trigger the cron and queue runs. **Update the URLs in your external cron service with the new ones shown in `Administration -> Modules -> Cron Daemon -> Configure`: the old URLs now return a 403 error**

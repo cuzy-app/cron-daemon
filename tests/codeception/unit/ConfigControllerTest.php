@@ -4,12 +4,13 @@
  * Cron Daemon
  * @link https://github.com/cuzy-app/cron-daemon
  * @license https://github.com/cuzy-app/cron-daemon/blob/master/docs/LICENCE.md
- * @author [Marc FARRE](https://marc.fun) for [CUZY.app]([REDACTED:CUZY_SEO_SITE])
+ * @author [Marc FARRE](https://marc.fun) for [CUZY.app](https://www.cuzy.app)
  */
 
 namespace humhub\modules\cronDaemon\tests\codeception\unit;
 
 use humhub\modules\cronDaemon\controllers\ConfigController;
+use humhub\modules\user\components\SudoMode;
 use Yii;
 use yii\web\HttpException;
 use yii\web\Response;
@@ -32,6 +33,7 @@ class ConfigControllerTest extends CronDaemonTestCase
 
     protected function tearDown(): void
     {
+        SudoMode::forget();
         Yii::$app->request->enableCsrfValidation = $this->csrfValidation;
         if ($this->requestMethod === null) {
             unset($_SERVER['REQUEST_METHOD']);
@@ -128,9 +130,25 @@ class ConfigControllerTest extends CronDaemonTestCase
         $this->becomeUser('Admin');
         $old = $this->getCronDaemonModule()->getExternalToken();
         Yii::$app->request->enableCsrfValidation = false;
+        Yii::$app->session->open();
+        SudoMode::forCurrentUser()->touch();
 
         Yii::$app->runAction('cron-daemon/config/regenerate-token');
 
         $this->assertNotSame($old, $this->getCronDaemonModule()->settings->getUncached('externalToken'));
+    }
+
+    public function testRegeneratingTheTokenAsksForThePasswordConfirmation(): void
+    {
+        $this->becomeUser('Admin');
+        $old = $this->getCronDaemonModule()->getExternalToken();
+        Yii::$app->request->enableCsrfValidation = false;
+        Yii::$app->session->open();
+        SudoMode::forget();
+
+        Yii::$app->runAction('cron-daemon/config/regenerate-token');
+
+        $this->assertStringContainsString('sudo', urldecode((string)Yii::$app->response->getHeaders()->get('Location')));
+        $this->assertSame($old, $this->getCronDaemonModule()->settings->getUncached('externalToken'), 'token unchanged');
     }
 }

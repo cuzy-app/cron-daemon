@@ -4,7 +4,7 @@
  * Cron Daemon
  * @link https://github.com/cuzy-app/cron-daemon
  * @license https://github.com/cuzy-app/cron-daemon/blob/master/docs/LICENCE.md
- * @author [Marc FARRE](https://marc.fun) for [CUZY.app]([REDACTED:CUZY_SEO_SITE])
+ * @author [Marc FARRE](https://marc.fun) for [CUZY.app](https://www.cuzy.app)
  */
 
 namespace humhub\modules\cronDaemon\tests\codeception\unit;

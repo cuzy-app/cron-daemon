@@ -17,7 +17,7 @@ class Module extends \humhub\components\Module
     /**
      * @var string defines the icon
      */
-    public $icon = 'tasks';
+    public $icon = 'list-check';
 
     public function getName()
     {

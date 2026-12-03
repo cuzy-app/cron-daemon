@@ -4,7 +4,7 @@
  * Cron Daemon
  * @link https://github.com/cuzy-app/cron-daemon
  * @license https://github.com/cuzy-app/cron-daemon/blob/master/docs/LICENCE.md
- * @author [Marc FARRE](https://marc.fun) for [CUZY.app]([REDACTED:CUZY_SEO_SITE])
+ * @author [Marc FARRE](https://marc.fun) for [CUZY.app](https://www.cuzy.app)
  */
 
 namespace humhub\modules\cronDaemon\tests\codeception\unit;
@@ -103,6 +103,8 @@ class ExternalServiceControllerTest extends CronDaemonTestCase
 
     public function testRunQueueWithAnEmptyQueue(): void
     {
+        // The test database is shared by the test suites of other modules, which may leave jobs in the queue
+        Yii::$app->db->createCommand()->delete('queue')->execute();
         $this->assertSame(0, (int)Yii::$app->db->createCommand('SELECT COUNT(*) FROM queue')->queryScalar(), 'precondition: nothing to run');
 
         $result = $this->controller()->actionRunQueue();
