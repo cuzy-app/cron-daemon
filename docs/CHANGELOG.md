@@ -1,7 +1,7 @@
 Changelog
 =========
 
-2.0.0 (Unreleased)
+1.4.0 (Unreleased)
 ------------------
 - Chg: Requires HumHub 1.20
 - Enh: The configuration page uses the content card of HumHub 1.20
