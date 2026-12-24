@@ -4,10 +4,8 @@ Changelog
 1.4.0 (Unreleased)
 ------------------
 - Chg: Requires HumHub 1.20
-- Enh: The configuration page uses the content card of HumHub 1.20
-- Enh: Tabler icon of HumHub 1.20
-- Enh: Generating a new token asks for the password confirmation (HumHub 1.20 sudo mode)
-- Enh: The URL fields of the configuration page are read-only and linked to their labels, and its section titles are headings of the card
+- Enh: New look of HumHub 1.20 for the configuration page, with read-only URL fields
+- Enh: Generating a new token asks for the password confirmation
 
 1.3.0 (December 1, 2026)
 ------------------------

@@ -42,19 +42,21 @@ $token = $module->getExternalToken();
         Thanks!
     </div>
 
-    <h3 class="fs-5"><?= Yii::t('CronDaemonModule.config', '1) Set up an external cron job service') ?></h3>
+    <h3 class="card-title"><?= Yii::t('CronDaemonModule.config', '1) Set up an external cron job service') ?></h3>
     <p><?= Yii::t('CronDaemonModule.config', 'To execute the queued jobs, call the following URLs every minute by an external cron service such as {cronJobDotOrgLink}:', ['cronJobDotOrgLink' => '<a href="https://cron-job.org" target="_blank">cron-job.org</a>']) ?></p>
 
-    <label class="form-label" for="queueRun">queue/run:</label>
-    <?= Html::textInput(
-        'queueRun',
-        Url::to(['/cron-daemon/external-service/run-queue', 'token' => $token], true),
-        [
-            'id' => 'queueRun',
-            'class' => 'form-control',
-            'readonly' => true,
-        ]
-    ) ?>
+    <div class="mb-3">
+        <label class="form-label" for="queueRun">queue/run:</label>
+        <?= Html::textInput(
+            'queueRun',
+            Url::to(['/cron-daemon/external-service/run-queue', 'token' => $token], true),
+            [
+                'id' => 'queueRun',
+                'class' => 'form-control',
+                'readonly' => true,
+            ]
+        ) ?>
+    </div>
 
     <label class="form-label" for="cronRun">cron/run:</label>
     <?= Html::textInput(
@@ -76,9 +78,8 @@ $token = $module->getExternalToken();
                 Yii::t('CronDaemonModule.config', 'The current URLs will stop working: you will have to update them in the external cron service.'),
             )
             ->options(['data-method' => 'POST']) ?></p>
-    <br>
 
-    <h3 class="fs-5"><?= Yii::t('CronDaemonModule.config', '2) Check the cron jobs execution') ?></h3>
+    <h3 class="card-title"><?= Yii::t('CronDaemonModule.config', '2) Check the cron jobs execution') ?></h3>
     <p><?= Button::primary(Yii::t('AdminModule.information', '<strong>CronJob</strong> Status'))
             ->encodeLabel(false)
             ->link(['/admin/information/background-jobs']) ?></p>
